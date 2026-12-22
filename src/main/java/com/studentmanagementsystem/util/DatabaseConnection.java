@@ -23,7 +23,11 @@ public class DatabaseConnection {
         }
 
         try{
-            return DriverManager.getConnection(databaseUrl, uname, pass);
+            Connection connection= DriverManager.getConnection(databaseUrl, uname, pass);
+            Statement statement= connection.createStatement();
+            statement.executeUpdate("CREATE TABLE IF NOT EXISTS students (id SERIAL PRIMARY KEY, full_name VARCHAR(100) NOT NULL, email VARCHAR(150) UNIQUE NOT NULL, department VARCHAR(100) NOT NULL, semester INT NOT NULL, cgpa DECIMAL(3,2) CHECK(cgpa BETWEEN 0 AND 4));");
+            statement.close();
+            return connection;
 
         } catch(SQLException e){
             throw new RuntimeException("Database connection failed", e);
