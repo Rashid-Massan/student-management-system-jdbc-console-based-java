@@ -8,12 +8,35 @@ public class Student {
     private int semester;
     private double cgpa;
 
-    Student(int studentId, String fullName, String email, String department, int semester, double cgpa){
+    public Student(int studentId, String fullName, String email, String department, int semester, double cgpa){
+        if(studentId<=0){
+            throw new IllegalArgumentException("Student ID must be positive");
+        }
         this.studentId= studentId;
+        if(fullName==null || fullName.isEmpty()){
+            throw new IllegalArgumentException("Enter valid student name");
+        }
         this.fullName= fullName;
+        if(email==null || email.isEmpty()){
+            throw new IllegalArgumentException("Enter valid email");
+        }
         this.email= email;
+        
+        if(department==null || department.isEmpty()){
+            throw new IllegalArgumentException("Enter valid department name");
+
+        }
         this.department=department;
+
+        if(semester<1 || semester>8){
+            throw new IllegalArgumentException("semester must be in 1 to 8");
+        }
         this.semester= semester;
+        
+        if(cgpa<0.00 || cgpa>4.00){
+            throw new IllegalArgumentException("cgpa must be in 0.00 to 4.00");
+
+        }
         this.cgpa=cgpa;
     };
 
@@ -54,6 +77,4 @@ public class Student {
     public void setCgpa(double cgpa){
         this.cgpa= cgpa;
     }
-    
-    
 }
