@@ -65,16 +65,16 @@ public class StudentDAO {
     }
 
     
-    public static int updateStudent(int id, String fullName, String email, String department, int semester, double cgpa) throws SQLException{ //should returns int
+    public static int updateStudent(Student student) throws SQLException{ //should returns int
         String sqlQuery="UPDATE students SET full_name = ?, email= ?, department= ?, semester= ?, cgpa= ? WHERE id = ?";
         try(Connection con= DatabaseConnection.getConnection()){
             PreparedStatement ps= con.prepareStatement(sqlQuery);
-            ps.setString(1, fullName);
-            ps.setString(2, email);
-            ps.setString(3, department);
-            ps.setInt(4, semester);
-            ps.setDouble(5, cgpa);
-            ps.setInt(6, id);
+            ps.setString(1, student.getFullName());
+            ps.setString(2, student.getEmail());
+            ps.setString(3, student.getDepartment());
+            ps.setInt(4, student.getSemester());
+            ps.setDouble(5, student.getCgpa());
+            ps.setInt(6, student.getStudentId());
             int result= ps.executeUpdate();
             ps.close();
             return result;
